@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<title>ICT Software Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 20px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #174ea6;
+}
+
+.question {
+    background: #f5f7fa;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    padding: 6px;
+    cursor: pointer;
+}
+
+button {
+    background: #174ea6;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #0b3475;
+}
+
+.correct {
+    color: green;
+    font-weight: bold;
+}
+
+.wrong {
+    color: red;
+    font-weight: bold;
+}
+
+#result {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ICT SOFTWARE QUIZ</h1>
+<p>පහත ප්‍රශ්න 10 සඳහා නිවැරදි පිළිතුර තෝරන්න.</p>
+
+<div id="quiz"></div>
+
+<button onclick="checkAnswers()">Submit Answers</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"1. මෘදුකාංගයක් භාවිත කිරීමට ලබාදෙන නීත්‍යානුකූල අවසරය හඳුන්වන්නේ කුමක් ලෙසද?",
+options:["Software Piracy","Software License","Software Virus","Freeware"],
+answer:1
+},
+
+{
+q:"2. බලපත්‍රයක් නොමැතිව මෘදුකාංග පිටපත් කිරීම හඳුන්වන්නේ කුමක්ද?",
+options:["Software Update","Software Testing","Software Piracy","Software Design"],
+answer:2
+},
+
+{
+q:"3. නොමිලේ භාවිත කළ හැකි නමුත් Source Code වෙනස් කිරීමට අවසර නොමැති විය හැකි මෘදුකාංග වර්ගය කුමක්ද?",
+options:["Freeware","Shareware","Open Source","Proprietary"],
+answer:0
+},
+
+{
+q:"4. Linux අයත් වන මෘදුකාංග වර්ගය කුමක්ද?",
+options:["Shareware","Open Source","Pirated Software","Trialware"],
+answer:1
+},
+
+{
+q:"5. සීමිත කාලයක් සඳහා අත්හදා බැලීමට ලබාදෙන මෘදුකාංග හඳුන්වන්නේ කුමක්ද?",
+options:["Freeware","Public Domain","Shareware","Firmware"],
+answer:2
+},
+
+{
+q:"6. මෘදුකාංගයක Source Code එක වෙනස් කිරීමට බලපත්‍රය මගින් අවසර ලබාදෙන වර්ගය කුමක්ද?",
+options:["Open Source","Pirated Software","Shareware","Proprietary"],
+answer:0
+},
+
+{
+q:"7. පහත ඒවායින් Software Piracy සඳහා උදාහරණයක් වන්නේ කුමක්ද?",
+options:["නීත්‍යානුකූලව Software මිලදී ගැනීම","අනවසරයෙන් Software Copy කිරීම","Software Update කිරීම","Freeware භාවිත කිරීම"],
+answer:1
+},
+
+{
+q:"8. Proprietary Software යනු කුමක්ද?",
+options:["හිමිකාර අයිතිය යටතේ පවතින මෘදුකාංග","සියල්ලන්ටම වෙනස් කළ හැකි මෘදුකාංග","වෛරස් මෘදුකාංග","නොමිලේ පමණක් ලබාදෙන මෘදුකාංග"],
+answer:0
+},
+
+{
+q:"9. Software Piracy නිසා ඇතිවිය හැකි අවදානමක් වන්නේ කුමක්ද?",
+options:["පරිගණකයේ වේගය වැඩිවීම","දත්ත සුරක්ෂිතතාව වැඩිවීම","Malware ඇතුළුවීමේ අවදානම","නීත්‍යානුකූල අවසරය ලැබීම"],
+answer:2
+},
+
+{
+q:"10. SQLite භාවිත කරන්නේ කුමන බලපත්‍ර තත්ත්වය යටතේද?",
+options:["Shareware","Proprietary","Public Domain","Trialware"],
+answer:2
+}
+
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((q,i) => {
+
+let html = `<div class="question">
+<h3>${q.q}</h3>`;
+
+q.options.forEach((option,j) => {
+
+html += `
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${option}
+</label>`;
+
+});
+
+html += `<p id="feedback${i}"></p></div>`;
+
+quiz.innerHTML += html;
+
+});
+
+function checkAnswers() {
+
+let score = 0;
+
+questions.forEach((q,i) => {
+
+const selected = document.querySelector(
+`input[name="q${i}"]:checked`
+);
+
+const feedback = document.getElementById(
+`feedback${i}`
+);
+
+if(selected && Number(selected.value) === q.answer) {
+
+score++;
+
+feedback.innerHTML = "✔ නිවැරදියි!";
+feedback.className = "correct";
+
+} else {
+
+feedback.innerHTML =
+"✘ වැරදියි! නිවැරදි පිළිතුර: " +
+q.options[q.answer];
+
+feedback.className = "wrong";
+
+}
+
+});
+
+document.getElementById("result").innerHTML =
+"ඔබ ලබාගත් ලකුණු: " + score + " / 10";
+
+}
+
+</script>
+
+</body>
+</html>
