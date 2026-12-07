@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 12 - E-Business | ICT MCQ Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f3f5fb;--card:#fff;--ink:#18223b;--muted:#68738a;--primary:#5b4bdb;--primary2:#8275f5;--good:#168653;--bad:#d94354;--line:#e6e9f2}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef1ff,#f7f8fc 55%,#eaf8f5);font-family:'Noto Sans Sinhala',Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#251c62,#5b4bdb 65%,#887af4);color:white;padding:28px 18px 35px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:5px 13px;font-size:12px;letter-spacing:.5px}
+header h1{font-size:clamp(23px,4vw,34px);margin:13px 0 6px}
+header p{margin:0;color:#e8e5ff;font-size:14px}
+.wrap{width:min(900px,94%);margin:-18px auto 40px}
+.panel{background:var(--card);border:1px solid #e9eaf4;border-radius:20px;box-shadow:0 15px 45px #2c286012;padding:clamp(18px,4vw,30px)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:#f0efff;color:#5143c7;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:700}
+.score{font-weight:700;color:#35415e;font-size:14px}
+.progress{height:9px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:12px 0 24px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),#9a8dff);border-radius:20px;transition:width .25s}
+.qmeta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.question{font-size:clamp(17px,2.8vw,21px);font-weight:700;line-height:1.8;margin:0 0 20px}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.65;cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){border-color:#9d94f3;background:#f8f7ff;transform:translateY(-1px)}
+.letter{flex:0 0 29px;height:29px;border-radius:9px;background:#f0efff;color:#5143c7;display:grid;place-items:center;font-weight:800;font-size:13px}
+.option.correct{border-color:#55b88a;background:#effaf4}
+.option.correct .letter{background:#d6f3e3;color:#087344}
+.option.wrong{border-color:#e7838e;background:#fff2f3}
+.option.wrong .letter{background:#ffe0e3;color:#b42336}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.7}
+.feedback.show{display:block}
+.feedback.good{background:#effaf4;color:#086b40;border:1px solid #c8ecd8}
+.feedback.bad{background:#fff2f3;color:#a52b3b;border:1px solid #f5d0d5}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+button.primary,button.secondary{border:0;border-radius:11px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+button.primary{background:var(--primary);color:white;box-shadow:0 6px 15px #5b4bdb33}
+button.primary:hover{background:#4838c7}
+button.secondary{background:#f0f1f7;color:#4a5570}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.result{text-align:center;padding:10px 0}
+.scorecircle{width:145px;height:145px;margin:20px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) var(--pct),#eceef6 0);position:relative}
+.scorecircle:before{content:"";position:absolute;inset:11px;background:white;border-radius:50%}
+.scorecircle div{position:relative}
+.scorecircle strong{display:block;font-size:34px;color:var(--primary)}
+.scorecircle small{color:var(--muted)}
+.result h2{margin:5px 0;font-size:25px}
+.result p{color:var(--muted)}
+.resultstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stat{background:#f7f8fc;border-radius:13px;padding:14px 8px}
+.stat strong{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.review{margin-top:24px;text-align:left}
+.review h3{font-size:18px}
+.reviewitem{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;font-size:13px;line-height:1.7}
+.reviewitem strong{display:block;margin-bottom:5px}
+.reviewitem .right{color:var(--good)}
+.reviewitem .yourwrong{color:var(--bad)}
+footer{text-align:center;color:#7b8498;font-size:12px;padding:0 15px 25px}
+@media(max-width:520px){.panel{border-radius:16px}.option{font-size:14px;padding:12px}.resultstats{gap:6px}.stat{padding:11px 4px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">A/L ICT • UNIT 12</span>
+  <h1>විද්‍යුත් ව්‍යාපාර (E-Business)</h1>
+  <p>MCQ පුහුණු පරීක්ෂණය | ප්‍රශ්න 50</p>
+</header>
+<main class="wrap">
+  <section class="panel" id="quizPanel">
+    <div class="topline">
+      <span class="pill" id="questionCount">ප්‍රශ්නය 1 / 50</span>
+      <span class="score">ලකුණු: <span id="liveScore">0</span></span>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="qmeta" id="topic">මාතෘකාව</div>
+    <h2 class="question" id="questionText"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <button class="secondary" id="quitBtn" type="button">පරීක්ෂණය අවසන් කරන්න</button>
+      <button class="primary" id="nextBtn" type="button" disabled>ඊළඟ ප්‍රශ්නය →</button>
+    </div>
+  </section>
+  <section class="panel hidden" id="resultPanel">
+    <div class="result">
+      <span class="pill">පරීක්ෂණ ප්‍රතිඵලය</span>
+      <div class="scorecircle" id="scoreCircle"><div><strong id="percent">0%</strong><small>ලකුණු</small></div></div>
+      <h2 id="resultTitle">හොඳයි!</h2>
+      <p id="resultMessage"></p>
+      <div class="resultstats">
+        <div class="stat"><strong id="correctCount" style="color:var(--good)">0</strong><span>නිවැරදි</span></div>
+        <div class="stat"><strong id="wrongCount" style="color:var(--bad)">0</strong><span>වැරදි</span></div>
+        <div class="stat"><strong>50</strong><span>මුළු ප්‍රශ්න</span></div>
+      </div>
+      <button class="primary" id="restartBtn" type="button">නැවත පරීක්ෂණය ආරම්භ කරන්න</button>
+    </div>
+    <div class="review">
+      <h3>පිළිතුරු සමාලෝචනය</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+<footer>Unit 12 – E-Business | ICT Learning Practice</footer>
+<script>
+const questions = [
+{t:"Reverse Auction",q:"Reverse Auction (ප්‍රතිලෝම වෙන්දේසිය) යනු කුමක්ද?",o:["ගැනුම්කරුවන් වැඩි මිල ඉදිරිපත් කරමින් තරග කිරීම","විකුණුම්කරුවන් අඩු මිල ඉදිරිපත් කරමින් තරග කිරීම","භාණ්ඩ නොමිලේ බෙදාදීම","එක් විකුණුම්කරුවෙකු පමණක් මිල නියම කිරීම","පාරිභෝගිකයන් කණ්ඩායමක් ලෙස භාණ්ඩ බෙදාගැනීම"],a:1,e:"ගැනුම්කරු අවශ්‍යතාව ඉදිරිපත් කළ විට විකුණුම්කරුවන් අඩු මිල ගණන් ඉදිරිපත් කරමින් තරග කරයි."},
+{t:"Reverse Auction",q:"පරිගණක 10ක් මිලදී ගැනීමට A, B, C, D යන සැපයුම්කරුවන් පිළිවෙළින් රු.500,000, 480,000, 450,000 සහ 430,000 ඉදිරිපත් කරයි. අඩුම මිල ඉදිරිපත් කරන්නේ කවුද?",o:["A","B","C","D","සියලු දෙනාම"],a:3,e:"රු.430,000 යනු අඩුම මිලයි. එය D සැපයුම්කරුගේ මිලයි."},
+{t:"Reverse Auction",q:"සාමාන්‍ය වෙන්දේසිය සහ Reverse Auction අතර නිවැරදි වෙනස කුමක්ද?",o:["දෙකෙහිම ගැනුම්කරුවන් තරග කරයි","සාමාන්‍ය වෙන්දේසියේ මිල පහළ යයි","Reverse Auction හි මිල ඉහළ යයි","සාමාන්‍ය වෙන්දේසියේ ගැනුම්කරුවන් තරග කරන අතර මිල ඉහළ යයි; Reverse Auction හි විකුණුම්කරුවන් තරග කරන අතර මිල පහළ යයි","දෙකෙහිම මිල නියම කරන්නේ බැංකුවයි"],a:3,e:"සාමාන්‍ය වෙන්දේසියේ වැඩිම මිල ඉදිරිපත් කරන ගැනුම්කරු ජයගනී. Reverse Auction හි අඩුම මිල ඉදිරිපත් කරන සැපයුම්කරු තෝරාගනී."},
+{t:"Reverse Auction",q:"Reverse Auction ක්‍රමයේ ප්‍රධාන වාසියක් වන්නේ කුමක්ද?",o:["විකුණුම්කරුගේ ලාභය අනිවාර්යයෙන් වැඩි වීම","අඩු මිලකට භාණ්ඩ ලබාගත හැකි වීම","සැපයුම්කරුවන් අතර තරගය නැති වීම","ගුණාත්මකභාවය සැමවිටම ඉහළ යාම","තාක්ෂණික ගැටලු ඇති නොවීම"],a:1,e:"අඩුම මිල තෝරාගැනීම නිසා ගැනුම්කරුට අඩු මිලකට භාණ්ඩ හෝ සේවා ලබාගත හැකිය."},
+{t:"Reverse Auction",q:"Reverse Auction ක්‍රමයේ ඇති විය හැකි අවාසියක් කුමක්ද?",o:["මුදල් ඉතිරි වීම","විනිවිදභාවය වැඩි වීම","ගුණාත්මකභාවය අඩු විය හැකි වීම","කාලය ඉතිරි වීම","සැපයුම්කරුවන් අතර තරගය වැඩි වීම"],a:2,e:"අඩුම මිලට තරග කිරීමේදී ගුණාත්මකභාවය අඩුවීමේ අවදානමක් ඇත."},
+{t:"Group Purchasing",q:"Group Purchasing (කණ්ඩායම් වශයෙන් මිලදී ගැනීම) යනු කුමක්ද?",o:["එක් පුද්ගලයෙකු භාණ්ඩයක් මිලදී ගැනීම","පුද්ගලයන් හෝ ආයතන කිහිපයක් එකතු වී විශාල ප්‍රමාණයක් මිලදී ගැනීම","විකුණුම්කරුවන් භාණ්ඩ නොමිලේ ලබාදීම","භාණ්ඩ වෙන්දේසි කිරීම","භාණ්ඩ අන්තර්ජාලයෙන් ප්‍රචාරණය කිරීම"],a:1,e:"පුද්ගලයන් හෝ ආයතන කිහිපයක් එකතු වී විශාල ප්‍රමාණයක් එකවර මිලදී ගැනීම Group Purchasing වේ."},
+{t:"Group Purchasing",q:"පාසල් 5ක් එකතු වී එක් පාසලකට පරිගණක 10 බැගින් අවශ්‍ය බව තීරණය කරයි. මුළු ඇණවුම කොපමණද?",o:["10","15","25","40","50"],a:4,e:"පාසල් 5 × එක් පාසලකට පරිගණක 10 = පරිගණක 50කි."},
+{t:"Group Purchasing",q:"Group Purchasing ක්‍රමයේ වාසියක් නොවන්නේ කුමක්ද?",o:["අඩු මිලකට භාණ්ඩ මිලදී ගැනීම","විශේෂ වට්ටම් ලබාගැනීම","ප්‍රවාහන වියදම් අඩු කරගැනීම","මිලදී ගැනීමේ බලය වැඩි වීම","සියලු දෙනාගේ අවශ්‍යතා එකඟ කරගැනීම අපහසු වීම"],a:4,e:"සියලු දෙනාගේ අවශ්‍යතා එකඟ කරගැනීම අපහසු වීම Group Purchasing හි අවාසියකි."},
+{t:"Group Purchasing",q:"Group Purchasing ක්‍රමයේ ඇති විය හැකි ගැටලුවක් කුමක්ද?",o:["මුදල් එකතු කිරීමේදී ගැටලු ඇති වීම","විශේෂ වට්ටම් ලැබීම","කාලය ඉතිරි වීම","මිලදී ගැනීමේ බලය වැඩි වීම","ප්‍රවාහන වියදම් අඩු වීම"],a:0,e:"කණ්ඩායමේ සියලු සාමාජිකයන්ගෙන් මුදල් එකතු කිරීමේදී ගැටලු ඇති විය හැකිය."},
+{t:"E-Marketplace",q:"E-Marketplace (මාර්ගගත වෙළඳපොළ) යනු කුමක්ද?",o:["භෞතික වෙළඳසැලක් පමණි","ගැනුම්කරුවන් හා විකුණුම්කරුවන් අන්තර්ජාලය හරහා සම්බන්ධ කරන ඩිජිටල් වෙළඳපොළකි","බැංකුවක ATM යන්ත්‍රයකි","භාණ්ඩ නිෂ්පාදනය කරන කර්මාන්ත ශාලාවකි","පරිගණක මෙහෙයුම් පද්ධතියකි"],a:1,e:"E-Marketplace මඟින් ගැනුම්කරුවන් හා විකුණුම්කරුවන් අන්තර්ජාලය හරහා සම්බන්ධ කරයි."},
+{t:"E-Marketplace",q:"E-Marketplace එකක ප්‍රධාන කොටස් දෙක කුමක්ද?",o:["Input සහ Output","Hardware සහ Software","Front End සහ Back End","RAM සහ ROM","Client සහ Printer"],a:2,e:"E-Marketplace එකක ප්‍රධාන කොටස් Front End සහ Back End වේ."},
+{t:"Front End",q:"Front End යනු කුමක්ද?",o:["පාරිභෝගිකයාට පෙනෙන හා අන්තර්ක්‍රියා කළ හැකි කොටස","දත්ත සමුදාය පමණක්","සේවාදායකයේ අභ්‍යන්තර ක්‍රියාකාරකම්","භාණ්ඩ ගබඩාව","ගෙවීම් බැංකුව"],a:0,e:"Front End යනු පාරිභෝගිකයාට වෙබ් අඩවිය තුළින් දැකිය හැකි සහ භාවිත කළ හැකි කොටසයි."},
+{t:"Front End",q:"පහත සඳහන් කුමක් Front End කාර්යයකි?",o:["භාණ්ඩ තොග පාලනය","ගෙවීම් සැකසීම","Database කළමනාකරණය","භාණ්ඩ සෙවීම සහ Shopping Cart භාවිතය","විකුණුම් වාර්තා සකස් කිරීම"],a:3,e:"භාණ්ඩ සෙවීම, තෝරාගැනීම සහ Shopping Cart භාවිතය පාරිභෝගිකයාට පෙනෙන Front End කාර්යයන් වේ."},
+{t:"Front End",q:"PDF පාඩමට අනුව Front End සංවර්ධනය සඳහා භාවිත වන තාක්ෂණ කට්ටලය කුමක්ද?",o:["PHP, Python, MySQL","HTML, CSS, JavaScript","C, Assembly, COBOL","SQL, Oracle, Linux","Java, PHP, MySQL"],a:1,e:"Front End සඳහා HTML, CSS සහ JavaScript භාවිත වේ."},
+{t:"Back End",q:"Back End යනු කුමක්ද?",o:["පාරිභෝගිකයාට පෙනෙන Home Page එක","වෙබ් අඩවියේ වර්ණ හා අකුරු","පද්ධතියේ අභ්‍යන්තර ක්‍රියාකාරකම් සිදුකරන කොටස","භාණ්ඩවල ඡායාරූප","වෙබ් අඩවියේ දැන්වීම්"],a:2,e:"Back End මඟින් පාරිභෝගිකයාට සෘජුව නොපෙනෙන අභ්‍යන්තර පද්ධති ක්‍රියාකාරකම් සිදු කරයි."},
+{t:"Back End",q:"පහත සඳහන් කුමක් Back End කාර්යයකි?",o:["Home Page පෙන්වීම","භාණ්ඩ ඡායාරූප පෙන්වීම","Search පහසුකම","භාණ්ඩ තොග පාලනය","Shopping Cart බොත්තම පෙන්වීම"],a:3,e:"Inventory Management හෙවත් භාණ්ඩ තොග පාලනය Back End කාර්යයකි."},
+{t:"Back End",q:"PDF පාඩමේ දැක්වෙන Back End තාක්ෂණ සඳහා ගැළපෙන පිළිතුර කුමක්ද?",o:["HTML, CSS, JavaScript","PHP, Python, MySQL","Photoshop, Paint, Word","HTTP, URL, HTML පමණි","PowerPoint, Excel, Access"],a:1,e:"Back End සඳහා PHP, Python සහ MySQL වැනි තාක්ෂණ භාවිත කළ හැකිය."},
+{t:"Front End / Back End",q:"Login Interface එක සහ Login Verification එක පිළිවෙළින් අයත් වන්නේ කුමන කොටස්වලටද?",o:["Back End සහ Front End","Front End සහ Back End","දෙකම Front End","දෙකම Back End","දෙකම Database"],a:1,e:"Login Interface පාරිභෝගිකයාට පෙනෙන Front End කොටසකි. Login Verification අභ්‍යන්තර Back End ක්‍රියාවලියකි."},
+{t:"Business Models",q:"ව්‍යාපාර ක්‍රියාත්මක වන ආකාරය අනුව හඳුනාගන්නා ප්‍රධාන ආකෘති තුන කුමක්ද?",o:["B2B, B2C, C2C","Pure Brick, Pure Click, Brick and Click","Sales, Ads, Subscription","Front End, Back End, Database","Online, Offline, Hybrid Network"],a:1,e:"PDF පාඩම අනුව Pure Brick, Pure Click සහ Brick and Click යන ආකෘති තුන වේ."},
+{t:"Pure Brick",q:"Pure Brick ව්‍යාපාරයක ප්‍රධාන ලක්ෂණය කුමක්ද?",o:["භෞතික වෙළඳසැලක් නොමැති වීම","අන්තර්ජාලය හරහා පමණක් ක්‍රියාත්මක වීම","භෞතික ස්ථානයක සිට ව්‍යාපාරික කටයුතු සිදු කිරීම","Online සහ Offline දෙකම අනිවාර්ය වීම","App එකක් පමණක් තිබීම"],a:2,e:"Pure Brick ව්‍යාපාරය භෞතික ස්ථානයක සිට ක්‍රියාත්මක වේ."},
+{t:"Pure Click",q:"Pure Click ව්‍යාපාරයක් යනු කුමක්ද?",o:["භෞතික වෙළඳසැලක් පමණක් ඇති ව්‍යාපාරයක්","භෞතික වෙළඳසැලක් නොමැතිව අන්තර්ජාලය හරහා පමණක් ක්‍රියාත්මක වන ව්‍යාපාරයක්","Online සහ Offline දෙකම ඇති ව්‍යාපාරයක්","රාජ්‍ය ආයතනයක්","වෙළඳසැලක් නොමැතිව කිසිදු ගනුදෙනුවක් නොකරන ව්‍යාපාරයක්"],a:1,e:"Pure Click ව්‍යාපාරයට සාමාන්‍ය භෞතික වෙළඳසැලක් නොමැති අතර වෙබ් අඩවියක් හෝ App එකක් භාවිත කරයි."},
+{t:"Pure Click",q:"Pure Click ව්‍යාපාරයක භාණ්ඩ ඇණවුම් කරන්නේ කෙසේද?",o:["වෙළඳසැලට ගොස් පමණි","දුරකථන කුටියකින්","වෙබ් අඩවියක් හෝ App එකක් හරහා Online","තැපැල් කාර්යාලයෙන් පමණි","ATM යන්ත්‍රයෙන්"],a:2,e:"Pure Click ව්‍යාපාර Online ඇණවුම් ලබාගනී."},
+{t:"Brick and Click",q:"Brick and Click ව්‍යාපාරයක ඇති විශේෂත්වය කුමක්ද?",o:["භෞතික වෙළඳසැලක් පමණක් තිබීම","වෙබ් අඩවියක් පමණක් තිබීම","භෞතික වෙළඳසැලක් සහ Online වෙළඳසැලක් දෙකම තිබීම","කිසිදු වෙළඳසැලක් නොමැති වීම","භාණ්ඩ නිෂ්පාදනය නොකිරීම"],a:2,e:"Brick and Click ව්‍යාපාරයක් භෞතික හා මාර්ගගත ක්‍රම දෙකම භාවිත කරයි."},
+{t:"Brick and Click",q:"Online ඇණවුමක් කර භාණ්ඩය භෞතික වෙළඳසැලෙන් ලබාගැනීම වඩාත් ගැළපෙන්නේ කුමන ව්‍යාපාර ආකෘතියටද?",o:["Pure Brick","Pure Click","Brick and Click","Reverse Auction","Group Purchasing"],a:2,e:"Online සහ Offline පහසුකම් දෙකම ඇති Brick and Click ව්‍යාපාරයක මෙය සිදු කළ හැකිය."},
+{t:"E-Business",q:"E-Business (විද්‍යුත් ව්‍යාපාර) යනු කුමක්ද?",o:["අන්තර්ජාලය හරහා භාණ්ඩ මිලදී ගැනීම පමණි","ඩිජිටල් තාක්ෂණ භාවිතයෙන් ව්‍යාපාරයක සියලුම හෝ බොහෝ ව්‍යාපාරික කටයුතු සිදු කිරීම","මුදල් තැන්පත් කිරීම පමණි","වෙබ් අඩවියක් නිර්මාණය කිරීම පමණි","පරිගණක අලුත්වැඩියා කිරීම"],a:1,e:"E-Business යනු Internet සහ අනෙකුත් Digital Technologies භාවිත කරමින් ව්‍යාපාරික කටයුතු සිදු කිරීමයි."},
+{t:"E-Commerce",q:"E-Commerce (විද්‍යුත් වාණිජ්‍යය) යනු කුමක්ද?",o:["සේවක කළමනාකරණය පමණි","අන්තර්ජාලය හෝ වෙනත් ඉලෙක්ට්‍රොනික ජාල භාවිතයෙන් භාණ්ඩ හා සේවා මිලදී ගැනීම සහ විකිණීම","පරිගණක ජාල අලුත්වැඩියා කිරීම","දත්ත ගබඩා කිරීම","Online පුවත් කියවීම පමණි"],a:1,e:"E-Commerce ප්‍රධාන වශයෙන් භාණ්ඩ හා සේවා මිලදී ගැනීම සහ විකිණීම සම්බන්ධ වේ."},
+{t:"E-Business / E-Commerce",q:"E-Business සහ E-Commerce අතර නිවැරදි සම්බන්ධතාවය කුමක්ද?",o:["E-Business යනු E-Commerce හි කොටසකි","දෙකම සම්පූර්ණයෙන්ම එකම සංකල්ප වේ","E-Commerce යනු E-Business හි එක් කොටසකි","E-Commerce තුළ මිලදී ගැනීම් නැත","E-Business තුළ අන්තර්ජාලය භාවිත නොවේ"],a:2,e:"E-Business පුළුල් සංකල්පයකි. E-Commerce එහි එක් කොටසකි."},
+{t:"E-Business Types",q:"B2B යන්නෙන් අදහස් කරන්නේ කුමක්ද?",o:["Business to Consumer","Consumer to Consumer","Business to Business","Consumer to Business","Government to Citizen"],a:2,e:"B2B යනු ව්‍යාපාරයක් තවත් ව්‍යාපාරයක් සමඟ Online ගනුදෙනු කිරීමයි."},
+{t:"E-Business Types",q:"ව්‍යාපාරයක් පාරිභෝගිකයෙකුට Online භාණ්ඩයක් විකිණීම කුමන වර්ගයට අයත්ද?",o:["B2B","B2C","C2C","C2B","G2B"],a:1,e:"Business to Consumer (B2C) යනු ව්‍යාපාරයකින් පාරිභෝගිකයෙකුට සිදුවන ගනුදෙනුවයි."},
+{t:"E-Business Types",q:"පාරිභෝගිකයෙකු තවත් පාරිභෝගිකයෙකුට Online භාණ්ඩයක් විකිණීම කුමක්ද?",o:["B2B","B2C","C2C","C2B","B2G"],a:2,e:"Consumer to Consumer (C2C) යනු පාරිභෝගිකයන් දෙදෙනෙකු අතර Online ගනුදෙනුවකි."},
+{t:"E-Business Types",q:"පුද්ගලයෙකු ව්‍යාපාරයකට Online සේවාවක් හෝ නිර්මාණයක් සැපයීම කුමක්ද?",o:["B2B","B2C","C2C","C2B","G2B"],a:3,e:"Consumer to Business (C2B) හිදී පුද්ගලයෙකු ව්‍යාපාරයකට සේවාවක් හෝ නිර්මාණයක් සපයයි."},
+{t:"E-Business Types",q:"ව්‍යාපාරයක් රජයේ ආයතනයක් සමඟ Online ගනුදෙනු කිරීම හඳුන්වන්නේ කෙසේද?",o:["B2C","C2C","G2C","B2G","C2B"],a:3,e:"B2G යනු Business to Government වේ."},
+{t:"E-Business Types",q:"රජය පුරවැසියන්ට අන්තර්ජාලය හරහා සේවා සැපයීම කුමක්ද?",o:["B2B","B2G","C2B","C2C","G2C"],a:4,e:"G2C යනු Government to Citizen වේ."},
+{t:"Revenue Models",q:"E-Commerce Revenue Model යනු කුමක්ද?",o:["වෙබ් අඩවියක වර්ණ තෝරාගැනීම","E-Commerce ව්‍යාපාරයක් ආදායම උපයාගන්නා ආකාරය","භාණ්ඩ ප්‍රවාහනය කරන ක්‍රමය","පරිගණකයේ වේගය","ගෙවීම් කාඩ්පතේ වර්ගය"],a:1,e:"Revenue Model මඟින් E-Commerce ව්‍යාපාරය ආදායම උපයාගන්නා ආකාරය විස්තර කරයි."},
+{t:"Revenue Models",q:"භාණ්ඩ හෝ සේවා විකිණීමෙන් ආදායම් උපයාගන්නා ආකෘතිය කුමක්ද?",o:["Advertising","Subscription","Sales","Freemium","Affiliate"],a:2,e:"Sales Revenue Model යනු භාණ්ඩ හෝ සේවා විකිණීමෙන් ආදායම් උපයාගැනීමයි."},
+{t:"Revenue Models",q:"වෙබ් අඩවියක හෝ App එකක දැන්වීම් පෙන්වා ආදායම් උපයාගැනීම කුමන ආකෘතියද?",o:["Sales","Advertising","Subscription","Transaction Fee","Freemium"],a:1,e:"Advertising Revenue Model හි දැන්වීම් ප්‍රදර්ශනය කිරීමෙන් ආදායම් ලැබේ."},
+{t:"Revenue Models",q:"Netflix වැනි සේවාවක මාසික හෝ වාර්ෂික ගාස්තුවක් අයකිරීම කුමන ආකෘතියට අයත්ද?",o:["Sales","Affiliate","Transaction Fee","Subscription","Advertising"],a:3,e:"Subscription Revenue Model හි පාරිභෝගිකයා මාසිකව හෝ වාර්ෂිකව ගාස්තුවක් ගෙවයි."},
+{t:"Revenue Models",q:"එක් එක් ගනුදෙනුවක් සඳහා ගාස්තුවක් අයකර ආදායම් උපයාගැනීම කුමක්ද?",o:["Freemium","Advertising","Transaction Fee","Sales","Subscription"],a:2,e:"Transaction Fee Revenue Model හි සිදුකරන එක් එක් ගනුදෙනුව සඳහා ගාස්තුවක් අය කරයි."},
+{t:"Revenue Models",q:"වෙනත් ව්‍යාපාරයක භාණ්ඩයක් ප්‍රචාරණය කර ඒ හරහා සිදුවන විකුණුම් සඳහා කොමිස් ලබාගැනීම කුමක්ද?",o:["Sales","Affiliate","Subscription","Freemium","Advertising"],a:1,e:"Affiliate Revenue Model හි යොමු කිරීම් හෝ විකුණුම් වෙනුවෙන් කොමිස් මුදලක් ලැබේ."},
+{t:"Revenue Models",q:"මූලික සේවාව නොමිලේ ලබාදී අමතර විශේෂාංග සඳහා මුදල් අයකිරීම කුමක්ද?",o:["Sales","Transaction Fee","Advertising","Freemium","Affiliate"],a:3,e:"Freemium Model හි මූලික සේවාව නොමිලේ වන අතර විශේෂාංග සඳහා මුදල් අය කරයි."},
+{t:"Payment Gateway",q:"Online Payment Gateway එකක ප්‍රධාන කාර්යය කුමක්ද?",o:["භාණ්ඩ නිෂ්පාදනය කිරීම","Online ගෙවීම් ආරක්ෂිතව සැකසීමට බැංකු හෝ ගෙවීම් ජාල සමඟ සම්බන්ධ කිරීම","වෙබ් අඩවියක පින්තූර පෙන්වීම","භාණ්ඩ ප්‍රවාහනය","පාරිභෝගික අදහස් පළ කිරීම"],a:1,e:"Payment Gateway මඟින් Online ගෙවීම ආරක්ෂිතව සැකසීමට අදාළ බැංකු සහ ගෙවීම් ජාල සමඟ සම්බන්ධ කරයි."},
+{t:"Payment Gateway",q:"පහත සඳහන් කුමක් Payment Gateway එකකට උදාහරණයකි?",o:["Visa","MasterCard","PayHere","QR Code","Internet Banking"],a:2,e:"PayHere, PayPal, Stripe සහ Verifone Payment Gateway උදාහරණ වේ."},
+{t:"Payment Methods",q:"පහත සඳහන් කුමක් Online Payment Method එකකට උදාහරණයකි?",o:["Stripe","PayHere","PayPal","Visa Card","Verifone"],a:3,e:"Visa Card යනු ගෙවීම සිදුකරන ක්‍රමයකි. Stripe සහ PayHere වැනි ඒවා Payment Gateway වේ."},
+{t:"Payment Gateway Process",q:"Online ගෙවීමකදී Payment Gateway වෙත යොමු වන්නේ කුමක්ද?",o:["පාරිභෝගිකයාගේ ගෙවීම් තොරතුරු","වෙබ් අඩවියේ පසුබිම් වර්ණය","භාණ්ඩයේ ඡායාරූපය පමණි","පරිගණකයේ RAM ප්‍රමාණය","මුද්‍රණ යන්ත්‍රයේ නම"],a:0,e:"Checkout හිදී තෝරාගත් ගෙවීම් ක්‍රමයට අදාළ ගෙවීම් තොරතුරු Payment Gateway වෙත යොමු වේ."},
+{t:"Payment Methods",q:"QR Payment ක්‍රමයේදී පාරිභෝගිකයා කළ යුත්තේ කුමක්ද?",o:["කාඩ්පත මුද්‍රණය කිරීම","QR කේතය Scan කිරීම","භාණ්ඩය නැවත ඇසුරුම් කිරීම","වෙබ් අඩවිය වසා දැමීම","බැංකුවට ලිපියක් යැවීම"],a:1,e:"QR Payment හි QR කේතය Scan කර ගෙවීම සිදු කරයි."},
+{t:"Virtual Community",q:"Virtual Community (අතථ්‍ය ප්‍රජාව) යනු කුමක්ද?",o:["එකම ස්ථානයක ජීවත් වන පිරිසක් පමණි","අන්තර්ජාලය හරහා සම්බන්ධ වී අදහස් හා අත්දැකීම් හුවමාරු කරන පුද්ගල කණ්ඩායමක්","භාණ්ඩ ගබඩා කරන ස්ථානයක්","Online බැංකුවක්","වෙබ් සේවාදායකයක්"],a:1,e:"Virtual Community හි සාමාජිකයන් අන්තර්ජාලය හරහා සම්බන්ධ වී අදහස්, තොරතුරු සහ අත්දැකීම් හුවමාරු කරගනී."},
+{t:"Shopping Cart",q:"Shopping Cart එකක ප්‍රධාන කාර්යය කුමක්ද?",o:["පාරිභෝගිකයාගේ බැංකු ගිණුම පාලනය කිරීම","මිලදී ගැනීමට තෝරාගත් භාණ්ඩ තාවකාලිකව එකතු කර තබාගැනීම","භාණ්ඩ නිෂ්පාදනය කිරීම","වෙබ් අඩවියට පරිශීලකයන් ලියාපදිංචි කිරීම පමණි","දැන්වීම් පෙන්වීම"],a:1,e:"Shopping Cart මඟින් මිලදී ගැනීමට තෝරාගත් භාණ්ඩ තාවකාලිකව එකතු කර තබාගත හැකිය."},
+{t:"Virtual Storefront",q:"Virtual Storefront (අතථ්‍ය වෙළඳසැල් ප්‍රදර්ශනාගාරය) යනු කුමක්ද?",o:["භාණ්ඩ තබන ගබඩාවක් පමණි","අන්තර්ජාලය හරහා භාණ්ඩ හා සේවා ප්‍රදර්ශනය කර තොරතුරු ලබාගෙන මිලදී ගැනීමට අවස්ථාව සලසන වෙබ් අඩවියක් හෝ Online Store එකක්","මුදල් තැන්පත් කරන ATM එකක්","භාණ්ඩ ප්‍රවාහන සේවාවක්","පරිගණක ජාල කාමරයක්"],a:1,e:"Virtual Storefront යනු අන්තර්ජාලය හරහා භාණ්ඩ හා සේවා ප්‍රදර්ශනය කරන Online Store එකකි."},
+{t:"Information Brokers",q:"Information Brokers (තොරතුරු තැරැව්කරුවන්) යනු කවුරුන්ද?",o:["භාණ්ඩ නිෂ්පාදනය කරන පුද්ගලයන්","විවිධ මූලාශ්‍රවලින් තොරතුරු රැස්කර විශ්ලේෂණය කර අවශ්‍ය අයට ලබාදෙන පුද්ගලයන් හෝ ආයතන","Online ගෙවීම් සිදුකරන බැංකු","වෙබ් අඩවි නිර්මාණකරුවන් පමණි","භාණ්ඩ ප්‍රවාහනය කරන සමාගම්"],a:1,e:"Information Brokers විවිධ මූලාශ්‍රවලින් තොරතුරු රැස්කර, විශ්ලේෂණය කර අවශ්‍ය පුද්ගලයන්ට හෝ ආයතනවලට ලබාදෙයි."},
+{t:"Content Provider",q:"Content Provider (අන්තර්ගත සපයන්නා) යනු කුමක්ද?",o:["පරිගණක අලුත්වැඩියා කරන ආයතනයක්","අන්තර්ජාලය හරහා පරිශීලකයන්ට අවශ්‍ය ඩිජිටල් අන්තර්ගත නිර්මාණය කර හෝ එකතු කර ලබාදෙන පුද්ගලයෙකු හෝ ආයතනයක්","Online ගෙවීම් පරීක්ෂා කරන පද්ධතියක්","භාණ්ඩ මිලදී ගන්නා පාරිභෝගිකයෙක්","ජාල කේබල් සපයන්නෙක්"],a:1,e:"Content Provider ඩිජිටල් අන්තර්ගත නිර්මාණය කර හෝ එකතු කර පරිශීලකයන්ට ලබාදෙයි."}
+
+];
+
+let current=0, score=0, answered=false, userAnswers=[];
+const $=id=>document.getElementById(id);
+function render(){
+  answered=false;
+  const q=questions[current];
+  $("questionCount").textContent=`ප්‍රශ්නය ${current+1} / ${questions.length}`;
+  $("liveScore").textContent=score;
+  $("progressBar").style.width=`${(current/questions.length)*100}%`;
+  $("topic").textContent=`මාතෘකාව: ${q.t}`;
+  $("questionText").textContent=q.q;
+  $("options").innerHTML="";
+  $("feedback").className="feedback"; $("feedback").textContent="";
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent=current===questions.length-1?"ප්‍රතිඵල බලන්න":"ඊළඟ ප්‍රශ්නය →";
+  q.o.forEach((opt,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="option";
+    const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+    const txt=document.createElement("span");txt.textContent=opt;
+    b.append(letter,txt);b.addEventListener("click",()=>choose(i,b));
+    $("options").appendChild(b);
+  });
+}
+function choose(index,btn){
+  if(answered)return;
+  answered=true;
+  const q=questions[current], buttons=[...$("options").children];
+  userAnswers[current]=index;
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});
+  const fb=$("feedback");
+  if(index===q.a){score++;fb.className="feedback show good";fb.textContent="✓ නිවැරදියි! "+q.e;}
+  else{btn.classList.add("wrong");fb.className="feedback show bad";fb.textContent="✗ වැරදියි. නිවැරදි පිළිතුර: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;}
+  $("liveScore").textContent=score;
+  $("nextBtn").disabled=false;
+}
+function finish(){
+  $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+  const total=questions.length, wrong=total-score, pct=Math.round(score/total*100);
+  $("percent").textContent=pct+"%";$("scoreCircle").style.setProperty("--pct",pct+"%");
+  $("correctCount").textContent=score;$("wrongCount").textContent=wrong;
+  $("resultTitle").textContent=pct>=80?"විශිෂ්ටයි! 🎉":pct>=60?"හොඳ ප්‍රතිඵලයක්!":"තවත් පුහුණු වන්න!";
+  $("resultMessage").textContent=`ඔබ ප්‍රශ්න ${total}න් ${score}කට නිවැරදි පිළිතුරු ලබාගෙන ඇත.`;
+  $("progressBar").style.width="100%";
+  $("reviewList").innerHTML="";
+  questions.forEach((q,i)=>{
+    const ua=userAnswers[i];
+    const div=document.createElement("div");div.className="reviewitem";
+    const title=document.createElement("strong");title.textContent=`${i+1}. ${q.q}`;
+    const your=document.createElement("div");your.className=ua===q.a?"right":"yourwrong";
+    your.textContent="ඔබේ පිළිතුර: "+(ua===undefined?"පිළිතුරු ලබාදී නැත":String.fromCharCode(65+ua)+". "+q.o[ua]);
+    const correct=document.createElement("div");correct.className="right";correct.textContent="නිවැරදි පිළිතුර: "+String.fromCharCode(65+q.a)+". "+q.o[q.a];
+    div.append(title,your,correct);$("reviewList").append(div);
+  });
+}
+$("nextBtn").addEventListener("click",()=>{if(!answered)return;if(current<questions.length-1){current++;render();}else finish();});
+$("quitBtn").addEventListener("click",()=>{if(confirm("දැන් පරීක්ෂණය අවසන් කර ප්‍රතිඵල බලනවාද?"))finish();});
+$("restartBtn").addEventListener("click",()=>{current=0;score=0;answered=false;userAnswers=[];$("resultPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});});
+render();
+</script>
+</body>
+</html>
