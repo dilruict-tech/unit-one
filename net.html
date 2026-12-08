@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පරිගණක ජාලකරණය - බහුවරණ ප්‍රශ්න 50 (A/L ICT)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Sinhala"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Sticky Header & Live Scoreboard -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Title & Subtitle -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center shadow-md shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">පරිගණක ජාලකරණය (Networking)</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">අ.පො.ස. (උසස් පෙළ) ICT - බහුවරණ ප්‍රශ්න 50</p>
+                    </div>
+                </div>
+
+                <!-- Live Stats Badges -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div class="bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                        <span class="text-xs text-slate-500 font-medium">පිළිතුරු සැපයූ:</span>
+                        <span id="answered-count" class="text-sm font-bold text-slate-800">0 / 50</span>
+                    </div>
+                    <div class="bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 flex items-center gap-2">
+                        <span class="text-xs text-emerald-700 font-medium">ලකුණු:</span>
+                        <span id="score-count" class="text-sm font-bold text-emerald-700">0</span>
+                    </div>
+                    <div class="bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-200 flex items-center gap-2">
+                        <span class="text-xs text-indigo-700 font-medium">ප්‍රතිශතය:</span>
+                        <span id="percentage-count" class="text-sm font-bold text-indigo-700">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 h-2 rounded-full mt-3 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Instructions & Controls Bar -->
+        <section class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm font-bold text-indigo-700 uppercase tracking-wide">උපදෙස් (Instructions)</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        පහත දැක්වෙන එක් එක් ප්‍රශ්නය සඳහා වඩාත් නිවැරදි පිළිතුර තෝරන්න. පිළිතුර තේරූ වහාම එහි නිවැරදිභාවය සහ පැහැදිලි කිරීම දිස්වනු ඇත.
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button id="btn-shuffle" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-2 border border-slate-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        ප්‍රශ්න පෙළගැස්ම වෙනස් කරන්න
+                    </button>
+
+                    <button id="btn-reset" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 font-semibold text-xs sm:text-sm transition flex items-center gap-2 border border-rose-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        නැවත ආරම්භ කරන්න
+                    </button>
+
+                    <button id="btn-summary" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        ප්‍රතිඵල බලන්න
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="mt-4 pt-4 border-t border-slate-100">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="category-filters">
+                    <!-- Category buttons dynamically populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Questions List Container -->
+        <div id="questions-container" class="space-y-6">
+            <!-- Questions will be rendered here via JavaScript -->
+        </div>
+
+        <!-- Bottom Action Banner -->
+        <div class="mt-10 bg-gradient-to-r from-indigo-600 to-blue-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h3 class="text-lg sm:text-xl font-bold">ඔබේ සමස්ත ප්‍රගතිය පරීක්ෂා කරන්න</h3>
+                <p class="text-indigo-100 text-sm mt-1">සියලුම ප්‍රශ්නවලට පිළිතුරු සැපයීමෙන් පසු ඔබේ ලකුණු මට්ටම සහ වැරදුණු ප්‍රශ්න පරීක්ෂා කළ හැක.</p>
+            </div>
+            <button id="btn-bottom-summary" class="px-6 py-3 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-sm shadow transition shrink-0">
+                අවසන් ප්‍රතිඵල වාර්තාව බලන්න
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-slate-500 text-xs sm:text-sm border-t border-slate-200 mt-8">
+        <p>අ.පො.ස. (උසස් පෙළ) තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT) - පරිගණක ජාලකරණය පුහුණු ප්‍රශ්නාවලිය</p>
+    </footer>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 transform transition-all my-8">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 class="text-xl font-bold text-slate-900">ප්‍රතිඵල වාර්තාව (Scorecard)</h3>
+                <button id="close-modal" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="py-6 text-center space-y-4">
+                <!-- Grade Circle -->
+                <div id="modal-grade-badge" class="w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center bg-indigo-50 border-4 border-indigo-600 text-indigo-700 shadow-inner">
+                    <span id="modal-percentage" class="text-2xl font-extrabold">0%</span>
+                    <span id="modal-grade-letter" class="text-xs font-bold uppercase tracking-wider mt-0.5">ශ්‍රේණිය</span>
+                </div>
+
+                <div>
+                    <h4 id="modal-feedback-title" class="text-lg font-bold text-slate-900">විශිෂ්ටයි!</h4>
+                    <p id="modal-feedback-desc" class="text-sm text-slate-600 mt-1">ඔබේ පිළිතුරු පිළිබඳ සාරාංශය පහත දැක්වේ.</p>
+                </div>
+
+                <!-- Breakdown Grid -->
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                        <div id="modal-correct" class="text-xl font-bold text-emerald-700">0</div>
+                        <div class="text-xs font-medium text-emerald-600 mt-0.5">නිවැරදි</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+                        <div id="modal-wrong" class="text-xl font-bold text-rose-700">0</div>
+                        <div class="text-xs font-medium text-rose-600 mt-0.5">වැරදි</div>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3">
+                        <div id="modal-unanswered" class="text-xl font-bold text-slate-700">50</div>
+                        <div class="text-xs font-medium text-slate-500 mt-0.5">පිළිතුරු නැති</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100">
+                <button id="btn-filter-wrong" class="flex-1 py-3 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-sm transition">
+                    වැරදුණු / මගහැරුණු ප්‍රශ්න පෙන්වන්න
+                </button>
+                <button id="btn-modal-restart" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+                    නැවත මුල සිට අරඹන්න
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">පණිවිඩය</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 50 Comprehensive A/L ICT Networking MCQs in Sinhala
+         * Covers: Topologies, Network Types, Media, Devices, OSI/TCP-IP, IP Addressing, Protocols, Transmission, Security
+         */
+        const quizData = [
+            {
+                id: 1,
+                category: "ජාල වර්ග සහ ස්ථලක",
+                question: "තනි ගොඩනැගිල්ලක් හෝ පාසල් පරිශ්‍රයක් වැනි කුඩා භූගෝලීය ප්‍රදේශයක පිහිටි පරිගණක සම්බන්ධ කිරීමට භාවිතා කරන ජාල වර්ගය කුමක්ද?",
+                options: [
+                    "WAN (Wide Area Network)",
+                    "LAN (Local Area Network)",
+                    "MAN (Metropolitan Area Network)",
+                    "PAN (Personal Area Network)"
+                ],
+                answer: 1,
+                explanation: "LAN (ස්ථානීය ප්‍රදේශ ජාලයක්) යනු නිවසක්, කාර්යාලයක් හෝ පාසලක් වැනි සීමිත භූගෝලීය ප්‍රදේශයක් තුළ පරිගණක සහ උපාංග සම්බන්ධ කරන ජාලයකි."
+            },
+            {
+                id: 2,
+                category: "ජාල වර්ග සහ ස්ථලක",
+                question: "මධ්‍යගත උපාංගයක් (Switch හෝ Hub) හරහා සියලුම පරිගණක සම්බන්ධ වී ඇති ජාල ස්ථලකය (Network Topology) කුමක්ද?",
+                options: [
+                    "Bus Topology (බස් ස්ථලකය)",
+                    "Ring Topology (මුදු ස්ථලකය)",
+                    "Star Topology (තරු ස්ථලකය)",
+                    "Mesh Topology (දැල් ස්ථලකය)"
+                ],
+                answer: 2,
+                explanation: "Star Topology හිදී සියලුම පරිගණක Switch හෝ Hub වැනි මධ්‍යගත උපාංගයකට වෙන වෙනම රැහැන් මගින් සම්බන්ධ වේ."
+            },
+            {
+                id: 3,
+                category: "ජාල වර්ග සහ ස්ථලක",
+                question: "ප්‍රධාන කොඳු නාරටි රැහැනක (Backbone cable) දෙකෙළවරට 'Terminators' සවි කිරීම අත්‍යවශ්‍ය වන්නේ කුමන ජාල ස්ථලකයේද?",
+                options: [
+                    "Star Topology",
+                    "Bus Topology",
+                    "Mesh Topology",
+                    "Tree Topology"
+                ],
+                answer: 1,
+                explanation: "Bus Topology හිදී සංඥා ආපසු පරාවර්තනය වීම (Signal reflection) වැළැක්වීම සඳහා ප්‍රධාන රැහැනේ දෙකෙළවරට Terminators සවි කරනු ලැබේ."
+            },
+            {
+                id: 4,
+                category: "ජාල වර්ග සහ ස්ථලක",
+                question: "ඉහළම දෝෂ ඔරොත්තු දීමේ හැකියාවක් (Fault Tolerance) ඇති නමුත්, රැහැන් සඳහා වැඩිම පිරිවැයක් දැරීමට සිදුවන ජාල ස්ථලකය කුමක්ද?",
+                options: [
+                    "Full Mesh Topology",
+                    "Star Topology",
+                    "Bus Topology",
+                    "Ring Topology"
+                ],
+                answer: 0,
+                explanation: "Full Mesh Topology හිදී සෑම උපාංගයක්ම අනෙක් සෑම උපාංගයකටම සෘජුවම සම්බන්ධ වන බැවින් එක් සබැඳියක් බිඳ වැටුණද ජාලය අඩාල නොවේ; නමුත් රැහැන් විශාල ප්‍රමාණයක් අවශ්‍ය වේ."
+            },
+            {
+                id: 5,
+                category: "ජාල වර්ග සහ ස්ථලක",
+                question: "Bluetooth තාක්ෂණය භාවිතයෙන් ස්මාර්ට් ජංගම දුරකථනයක් සහ රැහැන් රහිත හෙඩ්සෙට් එකක් (Wireless Headset) සම්බන්ධ කිරීම අයත් වන්නේ කුමන ජාල වර්ගයටද?",
+                options: [
+                    "MAN",
+                    "WAN",
+                    "PAN",
+                    "CAN"
+                ],
+                answer: 2,
+                explanation: "PAN (Personal Area Network) යනු තනි පුද්ගලයෙකුගේ පුද්ගලික උපාංග (මීටර් 10ක් පමණ දුරකින්) සම්බන්ධ කරන කුඩාම ජාල වර්ගයයි."
+            },
+            {
+                id: 6,
+                category: "ජාල වර්ග සහ ස්ථලක",
+                question: "පරිගණක 6ක් Full Mesh ආකාරයට සම්බන්ධ කිරීම සඳහා අවශ්‍ය වන මුළු සන්නිවේදන සබැඳි (Links/Cables) ගණන කීයද? [සූත්‍රය: n(n-1)/2]",
+                options: [
+                    "12",
+                    "15",
+                    "30",
+                    "6"
+                ],
+                answer: 1,
+                explanation: "n(n-1)/2 සූත්‍රයට අනුව n = 6 විට, 6 × (6 - 1) / 2 = 6 × 5 / 2 = 15 කි."
+            },
+            {
+                id: 7,
+                category: "සම්ප්‍රේෂණ මාධ්‍ය",
+                question: "විද්‍යුත් චුම්භක නිරෝධනයට (EMI - Electromagnetic Interference) සම්පූර්ණයෙන්ම ප්‍රතිරෝධී වන සහ ආලෝක ස්පන්දන ලෙස දත්ත සම්ප්‍රේෂණය කරන මාධ්‍යය කුමක්ද?",
+                options: [
+                    "UTP (Unshielded Twisted Pair)",
+                    "STP (Shielded Twisted Pair)",
+                    "Coaxial Cable (සමාක්ෂක රැහැන්)",
+                    "Fiber Optic Cable (ප්‍රකාශ තන්තු රැහැන්)"
+                ],
+                answer: 3,
+                explanation: "ප්‍රකාශ තන්තු (Fiber Optic) රැහැන් තුළ දත්ත ගමන් කරන්නේ ආලෝක ස්පන්දන ලෙස බැවින් විද්‍යුත් චුම්භක බාධා (EMI) වලින් කිසිදු බලපෑමක් සිදු නොවේ."
+            },
+            {
+                id: 8,
+                category: "සම්ප්‍රේෂණ මාධ්‍ය",
+                question: "Twisted Pair (ඇඹරුණු යුගල) රැහැන්වල තඹ කම්බි යුගල වශයෙන් අඹරා තිබීමේ ප්‍රධානතම අරමුණ කුමක්ද?",
+                options: [
+                    "රැහැනේ ශක්තිමත්භාවය වැඩි කිරීමට",
+                    "Crosstalk සහ විද්‍යුත් චුම්භක බාධා (EMI) අවම කිරීමට",
+                    "රැහැනේ දිග වැඩි කිරීමට",
+                    "ආලෝක සංඥා පරාවර්තනය කිරීමට"
+                ],
+                answer: 1,
+                explanation: "කම්බි යුගල වශයෙන් ඇඹරීම මගින් යාබද කම්බි අතර ඇතිවන Crosstalk සහ බාහිර විද්‍යුත් චුම්භක බාධා (EMI) අවම කර ගත හැක."
+            },
+            {
+                id: 9,
+                category: "සම්ප්‍රේෂණ මාධ්‍ය",
+                question: "UTP (Unshielded Twisted Pair) රැහැන් පරිගණකයක ජාල කාඩ්පතට (NIC) සම්බන්ධ කිරීම සඳහා භාවිතා කරන සම්බන්ධකය (Connector) කුමක්ද?",
+                options: [
+                    "RJ-11",
+                    "BNC",
+                    "RJ-45",
+                    "SC / ST"
+                ],
+                answer: 2,
+                explanation: "Ethernet ජාල වල UTP/STP රැහැන් සම්බන්ධ කිරීම සඳහා 8-pin RJ-45 සම්බන්ධකය භාවිතා කරයි. (RJ-11 දුරකථන රැහැන් සඳහා භාවිතා වේ)."
+            },
+            {
+                id: 10,
+                category: "සම්ප්‍රේෂණ මාධ්‍ය",
+                question: "පහත සඳහන් රැහැන් රහිත (Unguided) සම්ප්‍රේෂණ මාධ්‍ය අතුරින් සම්ප්‍රේෂකය සහ ග්‍රාහකය අතර සෘජු දෘෂ්ටි රේඛාවක් (Line of Sight) අවශ්‍ය වන සහ බිත්ති හරහා ගමන් කළ නොහැකි මාධ්‍යය කුමක්ද?",
+                options: [
+                    "ගුවන් විදුලි තරංග (Radio Waves)",
+                    "අධෝරක්ත කිරණ (Infrared)",
+                    "Wi-Fi සංඥා",
+                    "Bluetooth සංඥා"
+                ],
+                answer: 1,
+                explanation: "අධෝරක්ත කිරණ (Infrared) සෘජු දෘෂ්ටි රේඛාවක් (Line of Sight) ඔස්සේ පමණක් ගමන් කරන අතර බිත්ති වැනි ඝන බාධක හරහා ගමන් නොකරයි (උදා: TV දුරස්ථ පාලක)."
+            },
+            {
+                id: 11,
+                category: "සම්ප්‍රේෂණ මාධ්‍ය",
+                question: "දිගු දුර ප්‍රමාණයක් සඳහා ඉතා ඉහළ කලාප පළලක් (Bandwidth) සමඟ දත්ත සම්ප්‍රේෂණය කිරීමට වඩාත් සුදුසු ප්‍රකාශ තන්තු (Fiber Optic) වර්ගය කුමක්ද?",
+                options: [
+                    "Multi-mode Fiber",
+                    "Single-mode Fiber",
+                    "Coaxial RG-58",
+                    "Cat-5e UTP"
+                ],
+                answer: 1,
+                explanation: "Single-mode Fiber හි ඉතා සිහින් හරයක් (Core) ඇති බැවින් ආලෝක කිරණ විසිරීම අවම වී කිලෝමීටර ගණනාවක් දුරට ඉතා වේගයෙන් දත්ත ගෙන යා හැක."
+            },
+            {
+                id: 12,
+                category: "ජාල උපාංග",
+                question: "පැමිණෙන දත්ත රාමුවක (Frame) ඇති ගමනාන්ත MAC ලිපිනය (Destination MAC Address) පරීක්ෂා කර අදාළ නිශ්චිත කෙවෙනියට (Port) පමණක් දත්ත යොමු කරන බුද්ධිමත් ජාල උපාංගය කුමක්ද?",
+                options: [
+                    "Hub (නාභිය)",
+                    "Repeater (පුනරාවර්තකය)",
+                    "Switch (ස්විචය)",
+                    "Modem (මොඩමය)"
+                ],
+                answer: 2,
+                explanation: "Switch උපාංගය MAC Address Table එකක් පවත්වා ගනිමින් අදාළ ගමනාන්ත උපාංගය සම්බන්ධ වී ඇති Port එකට පමණක් දත්ත යවයි."
+            },
+            {
+                id: 13,
+                category: "ජාල උපාංග",
+                question: "වෙනස් ජාල දෙකක් (උදා: LAN එකක් සහ Internet) අතර IP ලිපින මත පදනම්ව දත්ත පැකට්ටු (Packets) සඳහා හොඳම මාර්ගය තෝරා දෙන (Routing) උපාංගය කුමක්ද?",
+                options: [
+                    "Switch",
+                    "Hub",
+                    "Router (මං හසුරුවනය)",
+                    "Repeater"
+                ],
+                answer: 2,
+                explanation: "Router යනු OSI ආකෘතියේ Network Layer (Layer 3) හි ක්‍රියාත්මක වන, IP ලිපින භාවිතයෙන් ජාල අතර දත්ත පැකට්ටු හුවමාරු කරන උපාංගයයි."
+            },
+            {
+                id: 14,
+                category: "ජාල උපාංග",
+                question: "දිගු දුරක් ගමන් කිරීම නිසා දුර්වල වූ විද්‍යුත් හෝ ප්‍රකාශ සංඥා නැවත ප්‍රතිජනනය කර (Regenerate) ශක්තිමත්ව ඉදිරියට යවන උපාංගය කුමක්ද?",
+                options: [
+                    "Repeater",
+                    "Firewall",
+                    "Gateway",
+                    "DNS Server"
+                ],
+                answer: 0,
+                explanation: "Repeater යනු Physical Layer හි ක්‍රියා කරන උපාංගයක් වන අතර එය දුර්වල වූ සංඥා නැවත මුල් ශක්තියට පත් කර ඉදිරියට සම්ප්‍රේෂණය කරයි."
+            },
+            {
+                id: 15,
+                category: "ජාල උපාංග",
+                question: "පරිගණකයකින් නිකුත් වන සංඛ්‍යාංක (Digital) සංඥා දුරකථන රැහැන් හරහා යැවීමට ප්‍රතිසම (Analog) සංඥා බවටත්, නැවත සංඛ්‍යාංක සංඥා බවටත් පරිවර්තනය කරන උපාංගය කුමක්ද?",
+                options: [
+                    "Switch",
+                    "Modem (Modulator-Demodulator)",
+                    "Bridge",
+                    "Access Point"
+                ],
+                answer: 1,
+                explanation: "Modem (Modulator-Demodulator) මගින් සංඛ්‍යාංක සංඥා ප්‍රතිසම සංඥා බවට (Modulation) සහ ප්‍රතිසම සංඥා සංඛ්‍යාංක සංඥා බවට (Demodulation) පත් කරයි."
+            },
+            {
+                id: 16,
+                category: "ජාල උපාංග",
+                question: "සෑම ජාල අතුරුමුහුණත් කාඩ්පතකටම (NIC) නිෂ්පාදකයා විසින් ස්ථිරවම ලබා දී ඇති බිටු 48 ක (48-bit) භෞතික ලිපිනය කුමක්ද?",
+                options: [
+                    "IPv4 ලිපිනය",
+                    "MAC ලිපිනය (Media Access Control)",
+                    "Subnet Mask",
+                    "Port අංකය"
+                ],
+                answer: 1,
+                explanation: "MAC ලිපිනය යනු NIC කාඩ්පතේ ඇති බිටු 48 ක (ෂඩ් දශමය අංක 12 ක) අනන්‍ය භෞතික ලිපිනයයි."
+            },
+            {
+                id: 17,
+                category: "ජාල උපාංග",
+                question: "සම්පූර්ණයෙන්ම වෙනස් නියමාවලි (Protocols) භාවිතා කරන ජාල දෙකක් එකිනෙක සම්බන්ධ කිරීම සඳහා භාවිතා කරන උපාංගය කුමක්ද?",
+                options: [
+                    "Hub",
+                    "Repeater",
+                    "Gateway",
+                    "Patch Panel"
+                ],
+                answer: 2,
+                explanation: "Gateway යනු OSI ස්ථර 7 හිම ක්‍රියාත්මක විය හැකි, වෙනස් නියමාවලි (Protocols) සහිත ජාල පද්ධති දෙකක් අතර පරිවර්තකයක් ලෙස ක්‍රියා කරන උපාංගයයි."
+            },
+            {
+                id: 18,
+                category: "OSI සහ TCP/IP ආකෘති",
+                question: "OSI (Open Systems Interconnection) විමර්ශන ආකෘතිය ස්ථර (Layers) කීයකින් සමන්විත වේද?",
+                options: [
+                    "4",
+                    "5",
+                    "7",
+                    "6"
+                ],
+                answer: 2,
+                explanation: "OSI ආකෘතිය ස්ථර 7 කින් සමන්විත වේ: Physical, Data Link, Network, Transport, Session, Presentation, සහ Application."
+            },
+            {
+                id: 19,
+                category: "OSI සහ TCP/IP ආකෘති",
+                question: "OSI ආකෘතියේ කුමන ස්ථරය මගින් දත්ත සංකේතනය (Encryption), සම්පීඩනය (Compression) සහ දත්ත ආකෘති පරිවර්තනය (JPEG, ASCII) සිදු කරයිද?",
+                options: [
+                    "Session Layer (සැසි ස්ථරය)",
+                    "Presentation Layer (සමර්පණ ස්ථරය)",
+                    "Transport Layer (ප්‍රවාහන ස්ථරය)",
+                    "Network Layer (ජාල ස්ථරය)"
+                ],
+                answer: 1,
+                explanation: "Presentation Layer (Layer 6) මගින් දත්ත පරිවර්තනය, සංකේතනය (Encryption/Decryption) සහ සම්පීඩනය (Compression) සිදු කරයි."
+            },
+            {
+                id: 20,
+                category: "OSI සහ TCP/IP ආකෘති",
+                question: "OSI ආකෘතියේ Transport Layer (ප්‍රවාහන ස්ථරය) හිදී දත්ත ඒකකය (PDU - Protocol Data Unit) හඳුන්වන නම කුමක්ද?",
+                options: [
+                    "Packet (පැකට්ටුව)",
+                    "Frame (රාමුව)",
+                    "Segment (ඛණ්ඩය)",
+                    "Bit (බිටුව)"
+                ],
+                answer: 2,
+                explanation: "Transport Layer හිදී දත්ත 'Segments' ලෙසද, Network Layer හිදී 'Packets' ලෙසද, Data Link Layer හිදී 'Frames' ලෙසද හැඳින්වේ."
+            },
+            {
+                id: 21,
+                category: "OSI සහ TCP/IP ආකෘති",
+                question: "Switch උපාංගය සහ MAC ලිපින ප්‍රධාන වශයෙන් ක්‍රියාත්මක වන්නේ OSI ආකෘතියේ කුමන ස්ථරයේද?",
+                options: [
+                    "Physical Layer (Layer 1)",
+                    "Data Link Layer (Layer 2)",
+                    "Network Layer (Layer 3)",
+                    "Transport Layer (Layer 4)"
+                ],
+                answer: 1,
+                explanation: "Data Link Layer (Layer 2) හිදී MAC ලිපින භාවිතා වන අතර Standard Switch උපාංගය මෙම ස්ථරයේ ක්‍රියාත්මක වේ."
+            },
+            {
+                id: 22,
+                category: "OSI සහ TCP/IP ආකෘති",
+                question: "TCP/IP ආකෘතියේ ස්ථර (Layers) 4 නිවැරදිව දැක්වෙන පිළිතුර කුමක්ද?",
+                options: [
+                    "Physical, Network, Transport, Application",
+                    "Network Access, Internet, Transport, Application",
+                    "Data Link, Internet, Session, Application",
+                    "Hardware, IP, TCP, HTTP"
+                ],
+                answer: 1,
+                explanation: "TCP/IP ආකෘතිය පහළ සිට ඉහළට: 1. Network Access (Link), 2. Internet, 3. Transport, 4. Application යන ස්ථර 4න් සමන්විත වේ."
+            },
+            {
+                id: 23,
+                category: "OSI සහ TCP/IP ආකෘති",
+                question: "OSI ආකෘතියේ Network Layer (ස්ථර 3) හි ප්‍රධාන කාර්යය කුමක්ද?",
+                options: [
+                    "භෞතික රැහැන් හරහා බිටු සම්ප්‍රේෂණය කිරීම",
+                    "තාර්කික ලිපින (Logical Addressing - IP) ලබා දීම සහ මං හැසිරවීම (Routing)",
+                    "පරිශීලකයාට මෘදුකාංග අතුරුමුහුණත සැපයීම",
+                    "දත්ත සංකේතනය කිරීම"
+                ],
+                answer: 1,
+                explanation: "Network Layer මගින් උපාංගවලට තාර්කික ලිපින (IP Addresses) ලබා දීම සහ ජාල අතර පැකට්ටු යොමු කිරීම (Routing) සිදු කරයි."
+            },
+            {
+                id: 24,
+                category: "IP ලිපිනකරණය",
+                question: "IPv4 ලිපිනයක් බිටු (Bits) කීයකින් සමන්විත වේද?",
+                options: [
+                    "බිටු 16",
+                    "බිටු 32",
+                    "බිටු 64",
+                    "බිටු 128"
+                ],
+                answer: 1,
+                explanation: "IPv4 ලිපිනයක් බිටු 32 කින් (බයිට්/Octets 4 කින්) සමන්විත වේ. IPv6 ලිපිනයක් බිටු 128 කින් සමන්විත වේ."
+            },
+            {
+                id: 25,
+                category: "IP ලිපිනකරණය",
+                question: "පහත දැක්වෙන IPv4 ලිපින අතුරින් වලංගු (Valid) IPv4 ලිපිනය කුමක්ද?",
+                options: [
+                    "192.168.256.10",
+                    "172.16.45.300",
+                    "192.168.1.45",
+                    "10.0.0.1.5"
+                ],
+                answer: 2,
+                explanation: "IPv4 ලිපිනයක සෑම Octet එකකම අගය 0 සිට 255 දක්වා විය යුතු අතර කොටස් 4ක් පමණක් තිබිය යුතුය. එබැවින් 192.168.1.45 පමණක් වලංගු වේ."
+            },
+            {
+                id: 26,
+                category: "IP ලිපිනකරණය",
+                question: "192.168.10.25 යන IP ලිපිනය අයත් වන්නේ කුමන IP පන්තියටද (IP Class)?",
+                options: [
+                    "Class A",
+                    "Class B",
+                    "Class C",
+                    "Class D"
+                ],
+                answer: 2,
+                explanation: "Class C IP ලිපිනවල පළමු Octet එක 192 සිට 223 දක්වා පරාසයේ පවතී. එබැවින් 192.168.10.25 යනු Class C ලිපිනයකි."
+            },
+            {
+                id: 27,
+                category: "IP ලිපිනකරණය",
+                question: "Class B IP ලිපිනයක් සඳහා පෙරනිමි උපජාල ආවරණය (Default Subnet Mask) කුමක්ද?",
+                options: [
+                    "255.0.0.0",
+                    "255.255.0.0",
+                    "255.255.255.0",
+                    "255.255.255.255"
+                ],
+                answer: 1,
+                explanation: "Class A සඳහා 255.0.0.0, Class B සඳහා 255.255.0.0, සහ Class C සඳහා 255.255.255.0 පෙරනිමි උපජාල ආවරණ ලෙස භාවිතා වේ."
+            },
+            {
+                id: 28,
+                category: "IP ලිපිනකරණය",
+                question: "පහත දැක්වෙන IP ලිපින අතුරින් පෞද්ගලික IP ලිපිනයක් (Private IP Address) නොවන්නේ කුමක්ද?",
+                options: [
+                    "10.15.20.5",
+                    "172.16.5.10",
+                    "192.168.0.1",
+                    "8.8.8.8"
+                ],
+                answer: 3,
+                explanation: "10.0.0.0/8, 172.16.0.0/12, සහ 192.168.0.0/16 යනු Private IP පරාසයන් වේ. 8.8.8.8 යනු Google හි පොදු (Public) DNS IP ලිපිනයයි."
+            },
+            {
+                id: 29,
+                category: "IP ලිපිනකරණය",
+                question: "192.168.5.0/24 ජාලය තුළ පරිගණක (Hosts) සඳහා ලබා දිය හැකි උපරිම වලංගු IP ලිපින ගණන කීයද?",
+                options: [
+                    "256",
+                    "255",
+                    "254",
+                    "253"
+                ],
+                answer: 2,
+                explanation: "බිටු 8 ක් Host සඳහා ඇති බැවින් 2^8 - 2 = 256 - 2 = 254 කි. (පළමු ලිපිනය Network ID සඳහාත් අවසාන ලිපිනය Broadcast ID සඳහාත් වෙන් වේ)."
+            },
+            {
+                id: 30,
+                category: "IP ලිපිනකරණය",
+                question: "IPv6 ලිපිනයක් ලියා දැක්වීමේදී භාවිතා කරන සංඛ්‍යා පද්ධතිය සහ එහි මුළු බිටු ගණන කුමක්ද?",
+                options: [
+                    "දශමය (Decimal) - බිටු 64",
+                    "ෂඩ් දශමය (Hexadecimal) - බිටු 128",
+                    "ද්විමය (Binary) - බිටු 32",
+                    "අෂ්ටමය (Octal) - බිටු 128"
+                ],
+                answer: 1,
+                explanation: "IPv6 ලිපිනයක් බිටු 128 කින් සමන්විත වන අතර එය ෂඩ් දශමය (Hexadecimal) අංක කාණ්ඩ 8 කින් දෙතිත් (Colon :) මගින් වෙන් කර ලියනු ලැබේ."
+            },
+            {
+                id: 31,
+                category: "IP ලිපිනකරණය",
+                question: "පරිගණකයක ජාල කාඩ්පත (NIC) නිවැරදිව ක්‍රියා කරන්නේදැයි පරීක්ෂා කිරීමට භාවිතා කරන Loopback IP ලිපිනය කුමක්ද?",
+                options: [
+                    "192.168.1.1",
+                    "127.0.0.1",
+                    "255.255.255.0",
+                    "0.0.0.0"
+                ],
+                answer: 1,
+                explanation: "127.0.0.1 යනු Loopback (localhost) IP ලිපිනයයි. එය තමන්ගේම පරිගණකයේ TCP/IP පද්ධතිය පරීක්ෂා කිරීමට භාවිතා කරයි."
+            },
+            {
+                id: 32,
+                category: "නියමාවලි (Protocols)",
+                question: "වසම් නාමයක් (Domain Name - උදා: www.nie.lk) ඊට අදාළ IP ලිපිනය බවට පරිවර්තනය කරන නියමාවලිය/පද්ධතිය කුමක්ද?",
+                options: [
+                    "DHCP (Dynamic Host Configuration Protocol)",
+                    "DNS (Domain Name System)",
+                    "FTP (File Transfer Protocol)",
+                    "SMTP (Simple Mail Transfer Protocol)"
+                ],
+                answer: 1,
+                explanation: "DNS (Domain Name System) මගින් මිනිසුන්ට මතක තබා ගැනීමට පහසු වසම් නාම පරිගණකවලට හඳුනාගත හැකි IP ලිපින බවට පරිවර්තනය කරයි."
+            },
+            {
+                id: 33,
+                category: "නියමාවලි (Protocols)",
+                question: "ජාලයකට සම්බන්ධ වන උපාංගවලට ස්වයංක්‍රීයව IP ලිපින, Subnet Mask සහ Default Gateway ලබා දෙන නියමාවලිය කුමක්ද?",
+                options: [
+                    "DNS",
+                    "HTTP",
+                    "DHCP",
+                    "ARP"
+                ],
+                answer: 2,
+                explanation: "DHCP (Dynamic Host Configuration Protocol) මගින් ජාලයට සම්බන්ධ වන සේවාදායක පරිගණකවලට ස්වයංක්‍රීයව IP ලිපින වෙන් කර දෙනු ලැබේ."
+            },
+            {
+                id: 34,
+                category: "නියමාවලි (Protocols)",
+                question: "විද්‍යුත් තැපෑලක් (Email) යැවීම සඳහා භාවිතා කරන නියමාවලිය කුමක්ද?",
+                options: [
+                    "POP3",
+                    "IMAP",
+                    "SMTP",
+                    "SNMP"
+                ],
+                answer: 2,
+                explanation: "SMTP (Simple Mail Transfer Protocol) විද්‍යුත් තැපැල් යැවීම (Sending) සඳහාත්, POP3 සහ IMAP විද්‍යුත් තැපැල් ලබා ගැනීම (Receiving) සඳහාත් භාවිතා වේ."
+            },
+            {
+                id: 35,
+                category: "නියමාවලි (Protocols)",
+                question: "ආරක්ෂිතව (Encrypted) වෙබ් පිටු හුවමාරු කිරීම සඳහා HTTPS නියමාවලිය භාවිතා කරන පෙරනිමි කෙවෙනි අංකය (Default Port Number) කුමක්ද?",
+                options: [
+                    "80",
+                    "21",
+                    "443",
+                    "25"
+                ],
+                answer: 2,
+                explanation: "HTTPS සඳහා Port 443 ද, සාමාන්‍ය HTTP සඳහා Port 80 ද, FTP සඳහා Port 21 ද, SMTP සඳහා Port 25 ද භාවිතා වේ."
+            },
+            {
+                id: 36,
+                category: "නියමාවලි (Protocols)",
+                question: "TCP සහ UDP නියමාවලි අතර ප්‍රධාන වෙනස කුමක්ද?",
+                options: [
+                    "TCP සම්බන්ධතා රහිත (Connectionless) වන අතර UDP විශ්වාසදායක වේ",
+                    "TCP සම්බන්ධතා සහිත (Connection-oriented) සහ විශ්වාසදායක වන අතර UDP වේගවත් නමුත් සම්බන්ධතා රහිත වේ",
+                    "UDP වෙබ් පිටු සඳහා පමණක් භාවිතා වේ",
+                    "TCP සඳහා IP ලිපින අවශ්‍ය නොවේ"
+                ],
+                answer: 1,
+                explanation: "TCP දත්ත නිවැරදිව ලැබුණු බවට තහවුරු කරන (Connection-oriented) නියමාවලියකි. UDP එවැනි තහවුරු කිරීමකින් තොරව වේගයෙන් දත්ත යවයි (උදා: Video Streaming)."
+            },
+            {
+                id: 37,
+                category: "නියමාවලි (Protocols)",
+                question: "පරිගණක දෙකක් අතර ජාල සම්බන්ධතාවය තිබේදැයි පරීක්ෂා කිරීමට භාවිතා කරන 'ping' විධානය මගින් භාවිතා කරන නියමාවලිය කුමක්ද?",
+                options: [
+                    "ARP",
+                    "ICMP (Internet Control Message Protocol)",
+                    "FTP",
+                    "SSH"
+                ],
+                answer: 1,
+                explanation: "Ping විධානය මගින් Echo Request සහ Echo Reply පණිවිඩ යැවීම සඳහා ICMP නියමාවලිය භාවිතා කරයි."
+            },
+            {
+                id: 38,
+                category: "නියමාවලි (Protocols)",
+                question: "දැනට පවතින IP ලිපිනයකට අදාළ MAC ලිපිනය සොයා ගැනීම සඳහා භාවිතා කරන නියමාවලිය කුමක්ද?",
+                options: [
+                    "DNS",
+                    "DHCP",
+                    "ARP (Address Resolution Protocol)",
+                    "HTTPS"
+                ],
+                answer: 2,
+                explanation: "ARP (Address Resolution Protocol) මගින් IPv4 ලිපිනයක් ඊට අදාළ භෞතික MAC ලිපිනය බවට සිතියම්ගත (Resolve) කරයි."
+            },
+            {
+                id: 39,
+                category: "නියමාවලි (Protocols)",
+                question: "දුරස්ථ පරිගණකයකට (Remote Server) ආරක්ෂිතව (Encrypted ආකාරයෙන්) පිවිස පාලනය කිරීම සඳහා භාවිතා කරන නියමාවලිය කුමක්ද?",
+                options: [
+                    "Telnet",
+                    "SSH (Secure Shell)",
+                    "FTP",
+                    "POP3"
+                ],
+                answer: 1,
+                explanation: "SSH (Port 22) මගින් දත්ත සංකේතනය කර ආරක්ෂිතව දුරස්ථ පරිගණක පාලනය කිරීමට ඉඩ සලසයි. (Telnet සංකේතනය නොකරන බැවින් අනාරක්ෂිතය)."
+            },
+            {
+                id: 40,
+                category: "දත්ත සම්ප්‍රේෂණය",
+                question: "එක් දිශාවකට පමණක් දත්ත සම්ප්‍රේෂණය වන, ග්‍රාහකයාට ආපසු ප්‍රතිචාර දැක්විය නොහැකි සම්ප්‍රේෂණ ක්‍රමය (Transmission Mode) කුමක්ද?",
+                options: [
+                    "Simplex (ඒකපථ)",
+                    "Half-Duplex (අර්ධ ද්විපථ)",
+                    "Full-Duplex (පූර්ණ ද්විපථ)",
+                    "Multiplex"
+                ],
+                answer: 0,
+                explanation: "Simplex ක්‍රමයේදී දත්ත ගමන් කරන්නේ එක් දිශාවකට පමණි (උදා: රූපවාහිනී විකාශනය, යතුරුපුවරුවක සිට පරිගණකයට)."
+            },
+            {
+                id: 41,
+                category: "දත්ත සම්ප්‍රේෂණය",
+                question: "Walkie-Talkie උපාංගයකින් සන්නිවේදනය කිරීමේදී එක් අයෙකු කතා කර අවසන් වූ පසු අනෙක් පුද්ගලයාට කතා කිරීමට සිදුවේ. මෙය කුමන සම්ප්‍රේෂණ ක්‍රමයට උදාහරණයක්ද?",
+                options: [
+                    "Simplex",
+                    "Half-Duplex",
+                    "Full-Duplex",
+                    "Serial"
+                ],
+                answer: 1,
+                explanation: "Half-Duplex ක්‍රමයේදී දෙපැත්තටම දත්ත යැවිය හැකි නමුත් එක් වරකට දත්ත ගමන් කරන්නේ එක් දිශාවකට පමණි."
+            },
+            {
+                id: 42,
+                category: "දත්ත සම්ප්‍රේෂණය",
+                question: "දුරකථන ඇමතුමකදී (Telephone Call) දෙපාර්ශවයටම එකම අවස්ථාවේදී කතා කිරීමට සහ ඇසීමට හැකි වීම කුමන සම්ප්‍රේෂණ ක්‍රමයද?",
+                options: [
+                    "Simplex",
+                    "Half-Duplex",
+                    "Full-Duplex",
+                    "Broadcast"
+                ],
+                answer: 2,
+                explanation: "Full-Duplex ක්‍රමයේදී එකම අවස්ථාවේදී දෙදිශාවටම සමගාමීව දත්ත සම්ප්‍රේෂණය කළ හැක."
+            },
+            {
+                id: 43,
+                category: "දත්ත සම්ප්‍රේෂණය",
+                question: "අන්තර්ජාලය හරහා දත්ත කුඩා කොටස්වලට කඩා, විවිධ මාර්ග ඔස්සේ යවා ගමනාන්තයේදී නැවත එකලස් කිරීමේ තාක්ෂණය කුමක්ද?",
+                options: [
+                    "Circuit Switching",
+                    "Packet Switching",
+                    "Message Switching",
+                    "Line Switching"
+                ],
+                answer: 1,
+                explanation: "අන්තර්ජාලය භාවිතා කරන්නේ Packet Switching තාක්ෂණයයි. එහිදී දත්ත පැකට්ටු වලට කඩා වඩාත් කාර්යක්ෂම මාර්ග ඔස්සේ යවනු ලැබේ."
+            },
+            {
+                id: 44,
+                category: "දත්ත සම්ප්‍රේෂණය",
+                question: "අසමමුහුර්ත දත්ත සම්ප්‍රේෂණයේදී (Asynchronous Transmission) සෑම බයිටයක්ම ආරම්භ වන සහ අවසන් වන බව හැඟවීමට භාවිතා කරන්නේ මොනවාද?",
+                options: [
+                    "Clock Signal",
+                    "Start Bit සහ Stop Bit",
+                    "MAC Address",
+                    "Parity Bit පමණි"
+                ],
+                answer: 1,
+                explanation: "Asynchronous සම්ප්‍රේෂණයේදී පොදු ඔරලෝසු සංඥාවක් නොමැති බැවින් සෑම අක්ෂරයක්ම (Byte) වෙන් කර හඳුනා ගැනීමට Start Bit සහ Stop Bit භාවිතා කරයි."
+            },
+            {
+                id: 45,
+                category: "ජාල ආරක්ෂණය",
+                question: "පෞද්ගලික ජාලයක් (LAN) සහ අන්තර්ජාලය අතර හුවමාරු වන දත්ත ගමනාගමනය (Network Traffic) පෙරහන් කර අනවසර පිවිසීම් වළක්වන ආරක්ෂක පද්ධතිය කුමක්ද?",
+                options: [
+                    "Repeater",
+                    "Firewall (ගිනි පවුර)",
+                    "Modem",
+                    "Switch"
+                ],
+                answer: 1,
+                explanation: "Firewall මගින් පූර්ව නිශ්චිත ආරක්ෂක නීති (Security Rules) මත පදනම්ව ජාලයට ඇතුළු වන සහ පිටවන දත්ත පැකට්ටු පරීක්ෂා කර පාලනය කරයි."
+            },
+            {
+                id: 46,
+                category: "ජාල ආරක්ෂණය",
+                question: "පොදු අන්තර්ජාලය හරහා ආරක්ෂිත, සංකේතනය කළ උමගක් (Encrypted Tunnel) හරහා පෞද්ගලික ජාලයකට සම්බන්ධ වීමට ඉඩ සලසන තාක්ෂණය කුමක්ද?",
+                options: [
+                    "VPN (Virtual Private Network)",
+                    "HTTP",
+                    "Telnet",
+                    "ARP"
+                ],
+                answer: 0,
+                explanation: "VPN (අතථ්‍ය පෞද්ගලික ජාලය) මගින් පොදු අන්තර්ජාලය හරහා යවන දත්ත සංකේතනය කර පෞද්ගලිකත්වය සහ ආරක්ෂාව තහවුරු කරයි."
+            },
+            {
+                id: 47,
+                category: "ජාල ආරක්ෂණය",
+                question: "Wi-Fi ජාලයකට සම්බන්ධ වීමට අවසර ඇති උපාංග පමණක් තෝරා ගැනීම සඳහා රවුටරයේ සක්‍රීය කළ හැකි ආරක්ෂක ක්‍රමවේදය කුමක්ද?",
+                options: [
+                    "DHCP Disable කිරීම",
+                    "MAC Address Filtering",
+                    "Ping Blocking",
+                    "Port Forwarding"
+                ],
+                answer: 1,
+                explanation: "MAC Address Filtering මගින් රවුටරයේ ලියාපදිංචි කර ඇති නිශ්චිත MAC ලිපින සහිත උපාංගවලට පමණක් ජාලයට සම්බන්ධ වීමට ඉඩ ලබා දේ."
+            },
+            {
+                id: 48,
+                category: "ජාල ආරක්ෂණය",
+                question: "වර්තමානයේ රැහැන් රහිත (Wi-Fi) ජාල සුරක්ෂිත කිරීම සඳහා භාවිතා කරන වඩාත්ම ආරක්ෂිත සංකේතන ප්‍රමිතිය (Encryption Standard) කුමක්ද?",
+                options: [
+                    "WEP",
+                    "WPA",
+                    "WPA2 / WPA3",
+                    "Open System"
+                ],
+                answer: 2,
+                explanation: "WEP ඉතා පැරණි සහ පහසුවෙන් බිඳ දැමිය හැකි ක්‍රමයකි. වර්තමානයේ AES සංකේතනය භාවිතා කරන WPA2 සහ WPA3 වඩාත් ආරක්ෂිත වේ."
+            },
+            {
+                id: 49,
+                category: "ජාල ආරක්ෂණය",
+                question: "සේවාදායක පරිගණකයකට (Server) අධික ලෙස ව්‍යාජ ඉල්ලීම් යවා සැබෑ පරිශීලකයින්ට එම සේවාව ලබා ගැනීමට නොහැකි වන සේ අඩාල කිරීමේ සයිබර් ප්‍රහාරය කුමක්ද?",
+                options: [
+                    "Phishing",
+                    "DDoS (Distributed Denial of Service)",
+                    "SQL Injection",
+                    "Spyware"
+                ],
+                answer: 1,
+                explanation: "DDoS ප්‍රහාරයකදී පරිගණක විශාල සංඛ්‍යාවක් යොදාගෙන Server එකකට අධික තදබදයක් ඇති කර සේවාව බිඳ වැටීමට සලස්වයි."
+            },
+            {
+                id: 50,
+                category: "ජාල ආරක්ෂණය",
+                question: "දත්ත සංකේතනයේදී (Encryption) දත්ත සංකේතනය කිරීමට සහ විකේතනය කිරීමට (Decryption) එකම යතුරක් (Same Key) භාවිතා කරන ක්‍රමය හඳුන්වන්නේ කෙසේද?",
+                options: [
+                    "Asymmetric Encryption (අසමමිතික සංකේතනය)",
+                    "Symmetric Encryption (සමමිතික සංකේතනය)",
+                    "Hashing (හෑෂ් කිරීම)",
+                    "Digital Signature (සංඛ්‍යාංක අත්සන)"
+                ],
+                answer: 1,
+                explanation: "Symmetric Encryption හිදී සංකේතනය සහ විකේතනය යන දෙකටම එකම රහස් යතුරක් (Shared Secret Key) භාවිතා කරයි. (Asymmetric හිදී Public සහ Private ලෙස යතුරු 2ක් භාවිතා වේ)."
+            }
+        ];
+
+        // Application State
+        let currentQuestions = [...quizData];
+        let userAnswers = {}; // { questionId: selectedOptionIndex }
+        let activeCategory = "සියල්ල (All)";
+        let showOnlyReview = false;
+
+        // DOM Elements
+        const questionsContainer = document.getElementById('questions-container');
+        const categoryFiltersContainer = document.getElementById('category-filters');
+        const answeredCountEl = document.getElementById('answered-count');
+        const scoreCountEl = document.getElementById('score-count');
+        const percentageCountEl = document.getElementById('percentage-count');
+        const progressBarEl = document.getElementById('progress-bar');
+        const resultsModal = document.getElementById('results-modal');
+
+        // Sinhala Option Labels
+        const optionLetters = ['1', '2', '3', '4'];
+
+        /**
+         * Initialize the Quiz Application
+         */
+        function init() {
+            renderCategories();
+            renderQuestions();
+            updateStats();
+            attachEventListeners();
+        }
+
+        /**
+         * Render Category Filter Pills
+         */
+        function renderCategories() {
+            const categories = ["සියල්ල (All)", ...new Set(quizData.map(q => q.category))];
+            categoryFiltersContainer.innerHTML = '';
+
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                const isActive = activeCategory === cat && !showOnlyReview;
+                btn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+                    isActive 
+                    ? 'bg-indigo-600 text-white shadow-sm' 
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`;
+                btn.textContent = cat;
+                btn.addEventListener('click', () => {
+                    activeCategory = cat;
+                    showOnlyReview = false;
+                    renderCategories();
+                    renderQuestions();
+                });
+                categoryFiltersContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Render Questions based on active filter
+         */
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+
+            let filtered = currentQuestions;
+            if (showOnlyReview) {
+                filtered = currentQuestions.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans === undefined || ans !== q.answer;
+                });
+            } else if (activeCategory !== "සියල්ල (All)") {
+                filtered = currentQuestions.filter(q => q.category === activeCategory);
+            }
+
+            if (filtered.length === 0) {
+                questionsContainer.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">පෙන්වීමට ප්‍රශ්න නොමැත!</h3>
+                        <p class="text-sm text-slate-500 mt-1">ඔබ සියලුම ප්‍රශ්නවලට නිවැරදිව පිළිතුරු සපයා ඇත.</p>
+                        <button onclick="resetFilter()" class="mt-4 px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">
+                            සියලුම ප්‍රශ්න පෙන්වන්න
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((q, displayIdx) => {
+                const selectedIdx = userAnswers[q.id];
+                const isAnswered = selectedIdx !== undefined;
+                const isCorrect = isAnswered && selectedIdx === q.answer;
+
+                // Card Border Color based on status
+                let cardBorder = "border-slate-200";
+                if (isAnswered) {
+                    cardBorder = isCorrect ? "border-emerald-300 ring-1 ring-emerald-100" : "border-rose-300 ring-1 ring-rose-100";
+                }
+
+                const card = document.createElement('article');
+                card.className = `bg-white rounded-2xl p-5 sm:p-7 border ${cardBorder} shadow-sm transition-all duration-200`;
+                card.id = `question-card-${q.id}`;
+
+                // Question Header
+                let statusBadge = '';
+                if (isAnswered) {
+                    statusBadge = isCorrect
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ නිවැරදියි</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ වැරදියි</span>`;
+                }
+
+                // Options HTML
+                const optionsHtml = q.options.map((opt, optIdx) => {
+                    let btnStyle = "border-slate-200 bg-slate-50/60 hover:bg-indigo-50/70 hover:border-indigo-300 text-slate-800 cursor-pointer";
+                    let badgeStyle = "bg-white border-slate-300 text-slate-600";
+                    let iconHtml = "";
+
+                    if (isAnswered) {
+                        btnStyle = "cursor-default border-slate-200 bg-slate-50/40 text-slate-500 opacity-80";
+                        if (optIdx === q.answer) {
+                            // Correct option highlight
+                            btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold opacity-100 shadow-xs";
+                            badgeStyle = "bg-emerald-600 border-emerald-600 text-white";
+                            iconHtml = `<span class="ml-auto text-emerald-600 font-bold text-sm shrink-0">✓ නිවැරදි පිළිතුර</span>`;
+                        } else if (optIdx === selectedIdx && selectedIdx !== q.answer) {
+                            // Wrong selected option highlight
+                            btnStyle = "border-rose-500 bg-rose-50 text-rose-950 font-semibold opacity-100";
+                            badgeStyle = "bg-rose-600 border-rose-600 text-white";
+                            iconHtml = `<span class="ml-auto text-rose-600 font-bold text-sm shrink-0">✕ ඔබේ පිළිතුර</span>`;
+                        }
+                    }
+
+                    return `
+                        <button 
+                            type="button"
+                            ${isAnswered ? 'disabled' : ''}
+                            onclick="handleSelectOption(${q.id}, ${optIdx})"
+                            class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 flex items-center gap-3.5 ${btnStyle}">
+                            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 ${badgeStyle}">
+                                (${optionLetters[optIdx]})
+                            </span>
+                            <span class="text-sm sm:text-base leading-snug">${opt}</span>
+                            ${iconHtml}
+                        </button>
+                    `;
+                }).join('');
+
+                // Explanation Box (Shown only after answering)
+                const explanationHtml = isAnswered ? `
+                    <div class="mt-4 p-4 rounded-xl ${isCorrect ? 'bg-emerald-50/80 border border-emerald-200 text-emerald-900' : 'bg-amber-50/90 border border-amber-200 text-amber-950'} text-xs sm:text-sm leading-relaxed">
+                        <div class="font-bold mb-1 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            පැහැදිලි කිරීම:
+                        </div>
+                        <p>${q.explanation}</p>
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs">
+                                ප්‍රශ්න ${displayIdx + 1}
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">• ${q.category}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-4">
+                        ${q.question}
+                    </h3>
+                    <div class="space-y-2.5">
+                        ${optionsHtml}
+                    </div>
+                    ${explanationHtml}
+                `;
+
+                questionsContainer.appendChild(card);
+            });
+        }
+
+        /**
+         * Handle User Selecting an Option
+         */
+        window.handleSelectOption = function(questionId, optionIndex) {
+            if (userAnswers[questionId] !== undefined) return; // Prevent changing answer
+
+            userAnswers[questionId] = optionIndex;
+            updateStats();
+            renderQuestions();
+        };
+
+        /**
+         * Reset active filter to All
+         */
+        window.resetFilter = function() {
+            activeCategory = "සියල්ල (All)";
+            showOnlyReview = false;
+            renderCategories();
+            renderQuestions();
+        };
+
+        /**
+         * Update Live Scoreboard & Progress Bar
+         */
+        function updateStats() {
+            const total = quizData.length;
+            const answeredIds = Object.keys(userAnswers);
+            const answeredCount = answeredIds.length;
+
+            let correctCount = 0;
+            answeredIds.forEach(id => {
+                const q = quizData.find(item => item.id === parseInt(id));
+                if (q && userAnswers[id] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / total) * 100);
+            const progressPercent = Math.round((answeredCount / total) * 100);
+
+            answeredCountEl.textContent = `${answeredCount} / ${total}`;
+            scoreCountEl.textContent = `${correctCount}`;
+            percentageCountEl.textContent = `${percentage}%`;
+            progressBarEl.style.width = `${progressPercent}%`;
+        }
+
+        /**
+         * Open Scorecard Summary Modal
+         */
+        function openResultsModal() {
+            const total = quizData.length;
+            const answeredIds = Object.keys(userAnswers);
+            const answeredCount = answeredIds.length;
+
+            let correctCount = 0;
+            answeredIds.forEach(id => {
+                const q = quizData.find(item => item.id === parseInt(id));
+                if (q && userAnswers[id] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = answeredCount - correctCount;
+            const unansweredCount = total - answeredCount;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            // Determine A/L ICT Grade & Sinhala Feedback
+            let grade = "F";
+            let title = "තවදුරටත් පුහුණු වන්න!";
+            let desc = "පරිගණක ජාලකරණ සිද්ධාන්ත නැවත අධ්‍යයනය කර ප්‍රශ්නාවලියට පිළිතුරු සපයන්න.";
+            let badgeColor = "bg-rose-50 border-rose-500 text-rose-700";
+
+            if (percentage >= 75) {
+                grade = "A සාමාර්ථය";
+                title = "අති විශිෂ්ටයි! (Excellent)";
+                desc = "ඔබ පරිගණක ජාලකරණය පිළිබඳ ඉතා ඉහළ දැනුමක් පෙන්නුම් කර ඇත.";
+                badgeColor = "bg-emerald-50 border-emerald-600 text-emerald-700";
+            } else if (percentage >= 65) {
+                grade = "B සාමාර්ථය";
+                title = "ඉතා හොඳයි! (Very Good)";
+                desc = "හොඳ මට්ටමක සිටී. වැරදුණු ප්‍රශ්න කිහිපය පරීක්ෂා කර A සාමාර්ථයක් කරා යන්න.";
+                badgeColor = "bg-blue-50 border-blue-600 text-blue-700";
+            } else if (percentage >= 55) {
+                grade = "C සාමාර්ථය";
+                title = "හොඳයි! (Good)";
+                desc = "සාර්ථකයි. නමුත් තවදුරටත් පැහැදිලි කිරීම් කියවා ඔබේ දැනුම වර්ධනය කරගන්න.";
+                badgeColor = "bg-indigo-50 border-indigo-600 text-indigo-700";
+            } else if (percentage >= 35) {
+                grade = "S සාමාර්ථය";
+                title = "සාමාන්‍ය මට්ටමකි (Pass)";
+                desc = "තවදුරටත් විෂය කරුණු පුනරීක්ෂණය කිරීමෙන් ඉහළ ලකුණු ලබා ගත හැක.";
+                badgeColor = "bg-amber-50 border-amber-500 text-amber-700";
+            }
+
+            const badgeEl = document.getElementById('modal-grade-badge');
+            badgeEl.className = `w-28 h-28 rounded-full mx-auto flex flex-col items-center justify-center border-4 shadow-inner ${badgeColor}`;
+
+            document.getElementById('modal-percentage').textContent = `${percentage}%`;
+            document.getElementById('modal-grade-letter').textContent = grade;
+            document.getElementById('modal-feedback-title').textContent = title;
+            document.getElementById('modal-feedback-desc').textContent = desc;
+
+            document.getElementById('modal-correct').textContent = correctCount;
+            document.getElementById('modal-wrong').textContent = wrongCount;
+            document.getElementById('modal-unanswered').textContent = unansweredCount;
+
+            resultsModal.classList.remove('hidden');
+        }
+
+        /**
+         * Shuffle Array (Fisher-Yates Algorithm)
+         */
+        function shuffleQuestions() {
+            const array = [...currentQuestions];
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            currentQuestions = array;
+            renderQuestions();
+            showToast("ප්‍රශ්න පෙළගැස්ම අහඹු ලෙස වෙනස් කරන ලදී.");
+        }
+
+        /**
+         * Reset Quiz State
+         */
+        function resetQuiz() {
+            userAnswers = {};
+            activeCategory = "සියල්ල (All)";
+            showOnlyReview = false;
+            currentQuestions = [...quizData];
+            updateStats();
+            renderCategories();
+            renderQuestions();
+            resultsModal.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("ප්‍රශ්නාවලිය නැවත මුල සිට ආරම්භ කරන ලදී.");
+        }
+
+        /**
+         * Show Temporary Toast Notification
+         */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * Attach Event Listeners
+         */
+        function attachEventListeners() {
+            document.getElementById('btn-shuffle').addEventListener('click', shuffleQuestions);
+            document.getElementById('btn-reset').addEventListener('click', resetQuiz);
+            document.getElementById('btn-summary').addEventListener('click', openResultsModal);
+            document.getElementById('btn-bottom-summary').addEventListener('click', openResultsModal);
+            
+            document.getElementById('close-modal').addEventListener('click', () => {
+                resultsModal.classList.add('hidden');
+            });
+
+            resultsModal.addEventListener('click', (e) => {
+                if (e.target === resultsModal) {
+                    resultsModal.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('btn-modal-restart').addEventListener('click', resetQuiz);
+
+            document.getElementById('btn-filter-wrong').addEventListener('click', () => {
+                showOnlyReview = true;
+                resultsModal.classList.add('hidden');
+                renderCategories();
+                renderQuestions();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast("වැරදුණු සහ පිළිතුරු නොසැපයූ ප්‍රශ්න පමණක් පෙන්වයි.");
+            });
+        }
+
+        // Start Application on Load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
